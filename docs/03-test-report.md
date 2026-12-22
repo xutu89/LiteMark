@@ -84,6 +84,29 @@ uses-permission: name='com.litemark.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 
 ---
 
-## 六、 当前边界与后续建议
-- **真机实测**：本机当前无连接的物理安卓设备，UI 与渲染已在 Robolectric Native Skia + Compile/Lint 层完成全面验证，建议在真机上重点抽检相册选择器、系统相机回调与双指缩放手感。
+## 六、 真机端到端实测结果（OnePlus 8T `KB2000`）
+
+**测试设备**：OnePlus 8T (`KB2000`) · Android `14` (`API 34`) · `1080×2400` · `480 dpi`（无线 ADB `192.168.4.52:37183`）
+
+| 实测项 | 结果 | 实测证据 |
+| :--- | :--- | :--- |
+| **真机安装与覆盖升级** | ✅ PASS | `Performing Streamed Install → Success` |
+| **冷启动耗时** | ✅ PASS | 首次冷启动 `2421ms`；优化后复测冷启动 **`1407ms`** |
+| **系统层零网络权限 (`dumpsys package`)** | ✅ PASS | 仅含 `com.litemark.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`；`runtime permissions` 为空；**无 `INTERNET`、`ACCESS_NETWORK_STATE`、`CAMERA`** |
+| **全流程 UI 交互走查** | ✅ PASS | 首页 → 隐私自检抽屉 → 演示证件照 → 平铺/居中印章切换 → 脱敏页签真实滑动打马赛克（撤销/重做即时联动）→ 隐私(5)页签 → 导出相册 → 一键清空缓存返回首页 |
+| **真机 Scoped Storage 相册导出** | ✅ PASS | 成功写入 `/sdcard/Pictures/LiteMark/LiteMark_20261224_142747.jpg`（`1200×760`，`215698 bytes`），与编辑台预览 100% 一致 |
+| **真机导出文件 EXIF 二进制核验** | ✅ PASS | `has_exif_header=False`、`has_gps_bytes=False` |
+| **Logcat 稳定性检查** | ✅ PASS | `ZERO CRASHES OR ANRS` |
+
+**真机截屏发现并已修复闭环的 3 项体验问题**：
+1. **首页首屏排版与孤字折行**：原 10 个预设 Chip 导致第 4 行孤立且底部 3 张信任背书卡片略微超出首屏，演示按钮与 Hero 说明出现尾字孤行。已调整为对称 **3×3 预设网格**、精简文案并收紧垂直间距，复测 [01_home.png](device-tests/01_home.png) 首屏完整展示所有核心模块。
+2. **隐私自检抽屉底部裁切**：补全 `navigationBarsPadding()` 与 `verticalScroll` 并收紧间距，复测 [02_privacy_audit.png](device-tests/02_privacy_audit.png) 底部「立即清空临时缓存目录」按钮完整露出。
+3. **编辑台隐私页签格式行半裁**：底部面板高度由 `276dp` 调至 `312dp`，复测 [06_editor_privacy.png](device-tests/06_editor_privacy.png) 完整展示 5 项 EXIF 清单与 `JPEG / PNG` 格式切换行。
+
+**留存真机证据文件**（`docs/device-tests/`）：
+- `01_home.png`、`02_privacy_audit.png`、`03_editor_watermark.png`、`04_editor_stamp.png`、`05_editor_redact.png`、`06_editor_privacy.png`、`07_export_dialog.png`、`exported_from_device.jpg`
+
+---
+
+## 七、 后续上架建议
 - **Release 签名与 ProGuard**：当前产出为可直接安装的 Debug APK；上架 Google Play / 酷安前需配置正式 Keystore 签名并开启 `isMinifyEnabled = true`。

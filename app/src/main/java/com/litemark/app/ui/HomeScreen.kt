@@ -78,8 +78,8 @@ fun HomeScreen(
             .statusBarsPadding()
             .navigationBarsPadding()
             .verticalScroll(scrollState)
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         // 顶部品牌栏 + 可点击零网络权限徽章
         Row(
@@ -168,9 +168,9 @@ fun HomeScreen(
                             )
                         )
                     )
-                    .padding(24.dp)
+                    .padding(20.dp)
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Surface(
                         color = Color.White.copy(alpha = 0.18f),
                         shape = CircleShape
@@ -188,9 +188,9 @@ fun HomeScreen(
                         color = Color.White
                     )
                     Text(
-                        text = "所有图像处理 100% 在手机本地完成，不联网、不上传、无广告，不留存任何证件原图。",
+                        text = "图像处理 100% 本地完成，不联网、不上传、无广告，不留存证件原图。",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.88f)
+                        color = Color.White.copy(alpha = 0.9f)
                     )
 
                     if (!uiState.pendingTemplateHint.isNullOrBlank()) {
@@ -270,7 +270,9 @@ fun HomeScreen(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "加载演示证件照立即体验（非真实证件）",
+                text = "加载演示证件照体验（非真实证件）",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -299,11 +301,11 @@ fun HomeScreen(
             }
 
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                uiState.templates.take(10).forEach { template ->
+                uiState.templates.take(9).forEach { template ->
                     val isSelected = uiState.watermarkConfig.text == template.text
                     Surface(
                         shape = RoundedCornerShape(12.dp),
@@ -325,7 +327,7 @@ fun HomeScreen(
                             .clickable { onSelectTemplate(template) }
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
@@ -401,9 +403,9 @@ private fun TrustPill(
             .clickable(onClick = onClick)
     ) {
         Column(
-            modifier = Modifier.padding(vertical = 14.dp, horizontal = 10.dp),
+            modifier = Modifier.padding(vertical = 11.dp, horizontal = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(5.dp)
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Icon(
                 imageVector = icon,
