@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">轻水印</string>
+    <string name="tagline">纯离线证件防盗水印 · 隐私脱敏</string>
+    <string name="offline_badge">纯离线 · 0 网络权限</string>
+    <string name="pick_photo">从相册选图</string>
+    <string name="take_photo">现场拍摄证件</string>
+    <string name="try_demo">加载演示证件照体验</string>
+    <string name="export_action">导出</string>
+    <string name="share_action">立即分享</string>
+    <string name="keep_editing">继续编辑</string>
+    <string name="clear_canvas">清空画布并销毁缓存</string>
+</resources>

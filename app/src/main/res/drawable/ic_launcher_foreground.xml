@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Rounded ID card silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,34h52c3.31,0 6,2.69 6,6v28c0,3.31 -2.69,6 -6,6H28c-3.31,0 -6,-2.69 -6,-6V40c0,-3.31 2.69,-6 6,-6z" />
+    <!-- Card header accent lines -->
+    <path
+        android:fillColor="#CCFBF1"
+        android:pathData="M31,44h22v4h-22z" />
+    <path
+        android:fillColor="#99F6E4"
+        android:pathData="M31,52h16v3.5h-16z" />
+    <path
+        android:fillColor="#CCFBF1"
+        android:pathData="M31,60h28v3.5h-28z" />
+    <!-- Avatar box on right -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M65,43h12c1.1,0 2,0.9 2,2v14c0,1.1 -0.9,2 -2,2H65c-1.1,0 -2,-0.9 -2,-2V45c0,-1.1 0.9,-2 2,-2z" />
+    <!-- Diagonal protective stamp seal -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-24">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M29,46h50v16h-50z"
+            android:strokeWidth="2.8"
+            android:strokeColor="#0F766E" />
+        <path
+            android:fillColor="#0F766E"
+            android:pathData="M35,51.5h38v5h-38z" />
+    </group>
+</vector>

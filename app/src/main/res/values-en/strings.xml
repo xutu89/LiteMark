@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">LiteMark</string>
+    <string name="tagline">Offline ID Watermark &amp; Privacy Redaction</string>
+    <string name="offline_badge">Offline · 0 Network</string>
+    <string name="pick_photo">Pick Photo</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="try_demo">Try Demo ID Card</string>
+    <string name="export_action">Export</string>
+    <string name="share_action">Share Now</string>
+    <string name="keep_editing">Keep Editing</string>
+    <string name="clear_canvas">Clear Canvas &amp; Cache</string>
+</resources>
