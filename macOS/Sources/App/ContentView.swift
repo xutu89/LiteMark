@@ -90,6 +90,21 @@ private struct TopToolbarView: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            if state.isInEditor {
+                Button {
+                    state.navigateHome()
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 12, weight: .semibold))
+                        Text("返回")
+                            .font(.system(size: 13, weight: .medium))
+                    }
+                }
+                .buttonStyle(.bordered)
+                .help("返回首页 (⌘[)")
+            }
+
             // 品牌标志
             HStack(spacing: 9) {
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
@@ -107,6 +122,10 @@ private struct TopToolbarView: View {
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(.secondary)
                 }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                if state.isInEditor { state.navigateHome() }
             }
 
             // 纯离线徽章
@@ -129,7 +148,7 @@ private struct TopToolbarView: View {
             .buttonStyle(.plain)
 
             // 当前照片 EXIF 状态徽章
-            if state.hasImage {
+            if state.isInEditor && state.hasImage {
                 let count = state.exifReport.sensitiveCount
                 Button {
                     state.activeTab = .privacy
@@ -161,7 +180,7 @@ private struct TopToolbarView: View {
             }
             .help("从剪贴板粘贴图片 (⌘V)")
 
-            if state.hasImage {
+            if state.isInEditor && state.hasImage {
                 Divider().frame(height: 18)
 
                 Button { state.undo() } label: {
@@ -208,7 +227,7 @@ private struct WorkspaceCanvasArea: View {
         ZStack {
             BrandPalette.canvasBg
 
-            if let image = state.redactedImage ?? state.sourceImage {
+            if state.isInEditor, let image = state.redactedImage ?? state.sourceImage {
                 VStack(spacing: 0) {
                     // 顶部轻提示胶囊
                     HStack {
@@ -409,6 +428,24 @@ private struct EmptyDropWelcomeView: View {
                     .buttonStyle(.plain)
                 }
                 .padding(.top, 4)
+
+                if state.hasImage {
+                    Button {
+                        state.resumeEditing()
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.uturn.right")
+                            Text("继续编辑当前照片（\(state.sourceDisplayName)）")
+                        }
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(BrandPalette.mintLight)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .background(Capsule().fill(Color.black.opacity(0.22)))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 2)
+                }
             }
             .padding(.horizontal, 34)
             .padding(.vertical, 30)

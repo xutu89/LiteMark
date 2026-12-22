@@ -45,6 +45,9 @@ struct LiteMarkMacApp: App {
                 Button("清空画布") { state.clearCanvas() }
                     .keyboardShortcut("k", modifiers: .command)
                     .disabled(!state.hasImage)
+                Button("返回首页") { state.navigateHome() }
+                    .keyboardShortcut("[", modifiers: .command)
+                    .disabled(!state.isInEditor)
             }
         }
     }

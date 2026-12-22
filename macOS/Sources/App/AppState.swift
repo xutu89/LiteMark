@@ -22,6 +22,7 @@ public enum InspectorTab: String, CaseIterable, Identifiable {
 
 @MainActor
 public final class AppState: ObservableObject {
+    @Published public var isInEditor: Bool = false
     @Published public var activeTab: InspectorTab = .watermark
     @Published public var sourceImage: CGImage?
     @Published public var redactedImage: CGImage?
@@ -119,6 +120,7 @@ public final class AppState: ObservableObject {
         self.redoStack = []
         self.canvasZoom = 1.0
         self.activeTab = .watermark
+        self.isInEditor = true
         if report.sensitiveCount > 0 {
             showToast("已检出 \(report.sensitiveCount) 项 EXIF 隐私元数据，导出时将自动剥离")
         } else {
@@ -156,6 +158,7 @@ public final class AppState: ObservableObject {
         self.redoStack = []
         self.canvasZoom = 1.0
         self.activeTab = .watermark
+        self.isInEditor = true
         showToast("已加载纯本地生成的演示证件照")
     }
 
@@ -311,7 +314,18 @@ public final class AppState: ObservableObject {
         showToast("已复制无 EXIF 成图到剪贴板，可直接 ⌘V 发送")
     }
 
+    public func navigateHome() {
+        isInEditor = false
+    }
+
+    public func resumeEditing() {
+        if hasImage {
+            isInEditor = true
+        }
+    }
+
     public func clearCanvas() {
+        isInEditor = false
         sourceImage = nil
         redactedImage = nil
         sourceDisplayName = ""
