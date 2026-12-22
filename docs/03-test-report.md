@@ -134,3 +134,25 @@ uses-permission: name='com.litemark.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 - Logcat 核验：**`ZERO CRASHES OR R8 ERRORS`**
 
 **安全备份提示**：`signing/litemark-release.jks` 与 `keystore.properties` 已加入 `.gitignore`（绝不提交至 Git），后续版本升级必须使用同一套签名证书，请妥善离线备份。
+
+---
+
+## 八、 macOS 原生版（Apple Silicon `arm64`）构建、测试与审计
+
+**开发环境**：macOS `27.3.1` (`arm64`) · Apple Swift `6.4.4` · SwiftUI + AppKit + CoreGraphics + CoreText + ImageIO（零 Electron / 零 WebView / 零第三方库）
+
+| 产物 / 指标 | 结果 | 详情 |
+| :--- | :--- | :--- |
+| **原生应用包 (`轻水印.app`)** | ✅ PASS | `macOS/release/轻水印.app`，**`2.1 MB`**，`Mach-O 64-bit executable arm64` |
+| **分发镜像 (`.dmg`)** | ✅ PASS | `macOS/release/LiteMark-v1.0.0-macOS-arm64.dmg`，**`1.2 MB`**（含 `Applications` 拖入安装快捷方式） |
+| **原生核心测试 (`Tests/main.swift`)** | ✅ PASS | **27/27 通过**（0 failures）：覆盖坐标映射、3 排版渲染像素、逐块均值马赛克/柔焦模糊/纯黑遮挡、EXIF 写入 GPS/机型/时间/软件/90° 旋转 → 扫描 → 扶正 (`1200×760 → 760×1200`) → 剥离归零、模板持久化 |
+| **签名校验 (`codesign --verify --deep --strict`)** | ✅ PASS | Ad-hoc 签名通过，零网络 Entitlement |
+| **动态库审计 (`otool -L`)** | ✅ PASS | 仅链接苹果系统框架（`AppKit` / `SwiftUI` / `CoreGraphics` / `CoreText` / `ImageIO` / `Foundation` / `Combine` / `UniformTypeIdentifiers`），**无 `CFNetwork` / `Network` / `WebKit` / 第三方库** |
+| **视觉样张核验** | ✅ PASS | 已核验 `docs/samples/mac_sample_tiled.png`、`docs/samples/mac_sample_stamp.png` 及 `AppIcon.icns`，与 Android 版保持像素级一致算法与视觉 |
+| **本机启动实测** | ✅ PASS | `open macOS/release/轻水印.app` 成功拉起前台进程（PID `40498` 稳定运行，零崩溃） |
+
+**macOS 专属桌面效率特性**：
+- 支持 **拖拽图片入窗**、`⌘O` 打开本地图片、`⌘V` 直接粘贴剪贴板截图
+- 支持 **`⇧⌘C` 一键复制无 EXIF 成图到剪贴板**（可直接粘贴发微信/飞书）与 `⌘S` 保存为 JPEG/PNG
+- 支持 **`⌘Z` / `⇧⌘Z` 撤销/重做脱敏**、`⌘K` 一键清空画布
+- 原生 SwiftUI 双栏工作室布局（左画布缩放+鼠标/触控板直涂脱敏，右 3 页签检查器）
