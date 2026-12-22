@@ -94,14 +94,28 @@ private struct TopToolbarView: View {
                 Button {
                     state.navigateHome()
                 } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 12, weight: .semibold))
-                        Text("返回")
-                            .font(.system(size: 13, weight: .medium))
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.left")
+                            .font(.system(size: 13, weight: .bold))
+                        Text("返回首页")
+                            .font(.system(size: 13, weight: .bold))
                     }
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            .fill(Color(red: 15/255, green: 23/255, blue: 42/255))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            .stroke(BrandPalette.celadon, lineWidth: 1.5)
+                    )
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.plain)
+                .onHover { hovering in
+                    if hovering { NSCursor.pointingHand.push() } else { NSCursor.pop() }
+                }
                 .help("返回首页 (⌘[)")
             }
 
@@ -229,8 +243,29 @@ private struct WorkspaceCanvasArea: View {
 
             if state.isInEditor, let image = state.redactedImage ?? state.sourceImage {
                 VStack(spacing: 0) {
-                    // 顶部轻提示胶囊
-                    HStack {
+                    // 顶部返回快捷胶囊 + 轻提示胶囊
+                    HStack(spacing: 12) {
+                        Button {
+                            state.navigateHome()
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "arrow.left")
+                                    .font(.system(size: 11, weight: .bold))
+                                Text("返回首页")
+                                    .font(.system(size: 11, weight: .bold))
+                            }
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(Capsule().fill(BrandPalette.celadon.opacity(0.92)))
+                            .overlay(Capsule().stroke(Color.white.opacity(0.35), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                        .onHover { hovering in
+                            if hovering { NSCursor.pointingHand.push() } else { NSCursor.pop() }
+                        }
+                        .help("返回首页 (⌘[)")
+
                         Spacer()
                         Text(state.activeTab == .redact
                              ? "按住鼠标在敏感区域拖动即可\(state.activeRedactionMode.displayName) · 单击画圆点"
@@ -242,6 +277,7 @@ private struct WorkspaceCanvasArea: View {
                             .background(Capsule().fill(Color.black.opacity(0.45)))
                         Spacer()
                     }
+                    .padding(.horizontal, 16)
                     .padding(.top, 12)
 
                     NativeCanvasRepresentable(
