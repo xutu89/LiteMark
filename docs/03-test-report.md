@@ -108,5 +108,29 @@ uses-permission: name='com.litemark.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 
 ---
 
-## 七、 后续上架建议
-- **Release 签名与 ProGuard**：当前产出为可直接安装的 Debug APK；上架 Google Play / 酷安前需配置正式 Keystore 签名并开启 `isMinifyEnabled = true`。
+## 七、 正式签名包（Release APK + AAB）构建与真机回归
+
+**构建命令**：`./gradlew --no-daemon testDebugUnitTest assembleRelease bundleRelease`（启用 `isMinifyEnabled = true`、`isShrinkResources = true` 与独立 PKCS12 正式签名）
+
+| 产物 | 路径 | 体积 | 说明 |
+| :--- | :--- | ---: | :--- |
+| Debug APK | `app/build/outputs/apk/debug/app-debug.apk` | `17 MB` | 调试包 |
+| **Release APK** | **`release/LiteMark-v1.0.0-release.apk`** | **`1.4 MB`** | **正式签名包（瘦身 91.8%），可直接分发/国内市场上传** |
+| **Release AAB** | **`release/LiteMark-v1.0.0-release.aab`** | **`3.3 MB`** | **Google Play 正式上架包** |
+
+**`apksigner` 验签结果**：
+- `Verifies`（APK Signature Scheme v2: `true`，`Number of signers: 1`）
+- 证书 DN：`CN=LiteMark, OU=Mobile, O=LiteMark Indie, L=Shanghai, ST=Shanghai, C=CN`（RSA 2048-bit，有效期 10,000 天）
+- 证书 SHA-256 指纹：`e8cf680e61e6cffabcc4009aa5f60a35e80f653b32af9fc325f3e21975ffacaa`
+
+**`aapt2 dump permissions`（Release APK）**：
+- 仅含 `WRITE_EXTERNAL_STORAGE (maxSdkVersion='28')` 与 `com.litemark.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`
+- **无 `INTERNET`、`ACCESS_NETWORK_STATE`、`CAMERA`**
+
+**OnePlus 8T 正式包真机回归**：
+- 卸载 Debug 后实装 `LiteMark-v1.0.0-release.apk` → `Success`
+- 冷启动耗时：**`711 ms`**（较初版 Debug `2421 ms` 提速 **3.4 倍**）
+- 演示证件照 → 脱敏页签滑动打马赛克 → 导出相册（`LiteMark_20261224_143725.jpg`, `213K`）全流程通畅
+- Logcat 核验：**`ZERO CRASHES OR R8 ERRORS`**
+
+**安全备份提示**：`signing/litemark-release.jks` 与 `keystore.properties` 已加入 `.gitignore`（绝不提交至 Git），后续版本升级必须使用同一套签名证书，请妥善离线备份。

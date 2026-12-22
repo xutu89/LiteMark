@@ -8,3 +8,6 @@ local.properties
 captures/
 *.jks
 *.keystore
+keystore.properties
+signing/
+release/
