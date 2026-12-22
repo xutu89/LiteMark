@@ -7,6 +7,8 @@
 **100% 纯离线 · 零网络权限 · 零广告 · 1.4 MB 极轻体积**  
 原生双端（**Android Jetpack Compose** + **macOS SwiftUI Apple Silicon**）证件防盗水印、局部打码脱敏与 EXIF 隐私清洗工具。
 
+<sub>*100% offline ID card watermark, mosaic redaction, and EXIF metadata stripper for **Android** & **macOS (`arm64`)**. Verifiably zero `INTERNET` permission, zero ads, 1.4 MB native apps.*</sub>
+
 <p>
   <a href="https://github.com/xutu89/LiteMark/releases/latest"><img src="https://img.shields.io/badge/Android-1.4%20MB%20APK-0F766E?style=flat-square&logo=android&logoColor=white" alt="Android APK"></a>
   <a href="https://github.com/xutu89/LiteMark/releases/latest"><img src="https://img.shields.io/badge/macOS-1.4%20MB%20DMG%20(arm64)-0F766E?style=flat-square&logo=apple&logoColor=white" alt="macOS DMG"></a>
@@ -179,6 +181,19 @@ uses-permission: name='com.litemark.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 - **On-Device Redaction** — Box-averaged mosaic (doesn't skip thin digits), two-pass sliding-window blur, and solid blackout with full undo/redo.
 - **EXIF Privacy Stripping** — Detects GPS, device make/model, timestamps, and software; auto-rotates pixels upright before re-encoding a completely clean JPEG/PNG.
 - **Never Stores Originals** — Only saves watermark text templates locally.
+
+---
+
+## ❓ FAQ
+
+- **Does LiteMark require internet permission? / 需要联网权限吗？**
+  No. The Android APK declares zero `INTERNET` / `ACCESS_NETWORK_STATE` / `CAMERA` permissions (`aapt2` verified), and the macOS binary links zero networking frameworks (`otool -L` verified).
+- **Will it strip GPS location and camera metadata? / 会彻底清除 GPS 和拍摄信息吗？**
+  Yes. It scans GPS, make/model, timestamps, and software on import, auto-rotates pixels according to EXIF orientation first, and re-encodes a clean JPEG/PNG with `has_exif_header=False` and `has_gps_bytes=False`.
+- **Does it keep copies of my ID card photos? / 会保留原图吗？**
+  No. Originals are never stored; only your custom watermark text templates are saved locally.
+- **Can I redact sensitive numbers before watermarking? / 支持先打码再加水印吗？**
+  Yes. It applies box-averaged mosaic, two-pass sliding-window blur, or solid blackout directly to pixels before overlaying anti-crop watermarks, with full undo/redo support.
 
 ---
 
