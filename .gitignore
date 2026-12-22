@@ -11,3 +11,5 @@ captures/
 keystore.properties
 signing/
 release/
+macOS/build/
+macOS/release/
